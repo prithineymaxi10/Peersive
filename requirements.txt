@@ -1,17 +1,17 @@
-flask>=3.0
-psutil>=5.9
+flask>=3.1.3
+psutil>=7.2.2
 # sign-in and encryption: the database and your pictures are encrypted with a key made from your password
-sqlcipher3>=0.5.4
-cryptography>=42
+sqlcipher3>=0.6.5
+cryptography>=51.0.1
 # on-device predictions (Machine learning tab-by-tab). The app still runs without these and says what to install.
-scikit-learn>=1.4
-numpy>=1.26
+scikit-learn>=1.9.1
+numpy>=2.5.5
 # the mood reader for the Notebook: a hand-rated word list (MIT licence) that is combined with a model trained on 20,000 labelled sentences
 vaderSentiment>=3.3.2
 # PDF reports (daily, weekly, monthly). The app still runs without it and says what to install.
-reportlab>=4.0
-Pillow>=10
+reportlab>=5.1.3
+Pillow>=13.0.0
 # the tray icon: closing the window keeps tracking and blocking running in the background (without it, closing the window quits Peersive)
-pystray>=0.19
+pystray>=0.19.5
 # optional: nicer native notifications on Windows
 # plyer>=2.1
