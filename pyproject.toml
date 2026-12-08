@@ -1,0 +1,14 @@
+# Tool settings only. Peersive is an application, not a library: install with `pip install -r requirements.txt`.
+[tool.ruff]
+line-length = 200
+target-version = "py311"
+extend-exclude = ["web", "web-src", "build", "dist", ".venv", "notebooks/*.ipynb"]
+
+[tool.ruff.lint]
+# pyflakes (unused imports and variables, undefined names) and syntax errors
+select = ["E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["e2e", "node_modules", "web", "web-src"]
+addopts = "-ra"

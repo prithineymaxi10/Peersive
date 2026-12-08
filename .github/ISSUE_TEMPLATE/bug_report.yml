@@ -1,0 +1,48 @@
+name: Bug report
+description: Something does not work the way it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. **Do not paste real usage data, databases or recovery keys.** If this is a security problem, do not file it here: see SECURITY.md.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open Time Machine\n2. ..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Peersive version
+      description: Settings → About, or the line printed when you run `python run.py`.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows 11, Windows 10, macOS, Linux (X11), Linux (Wayland), Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How are you running it?
+      options: [Peersive.exe / packaged program, From source (launcher.py), From source (run.py in a browser)]
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output or error messages
+      render: shell

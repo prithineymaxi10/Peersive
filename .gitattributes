@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.gif binary
+*.ico binary
+*.pdf binary
+# the built interface is generated; keep diffs of it out of the way
+web/assets/* linguist-generated=true -diff
+web/index.html linguist-generated=true

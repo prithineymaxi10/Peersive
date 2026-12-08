@@ -1,0 +1,63 @@
+{
+ "data": {
+  "tweets": 10000,
+  "sentences": 10662,
+  "neutral": 5000,
+  "diary": 110
+ },
+ "holdout": {
+  "n": 3100,
+  "pos_vs_neg_accuracy": 0.7680645161290323,
+  "pos_vs_neg_auc": 0.8577323621227888,
+  "tfidf_only_accuracy": 0.7796774193548387
+ },
+ "diary_check": {
+  "n": 110,
+  "accuracy_3class": 0.9090909090909091,
+  "macro_f1": 0.9072991119774745,
+  "pos_vs_neg_accuracy": 0.925,
+  "pos_vs_neg_auc": 0.99625,
+  "neutral_recall": 0.9333333333333333,
+  "tfidf_only_pos_vs_neg": 0.775,
+  "vader_only_3class": 0.8909090909090909
+ },
+ "cross_domain": {
+  "posts -> sentences": 0.5746576627274432,
+  "sentences -> posts": 0.6424
+ },
+ "vader_alone": {
+  "posts": 0.8424,
+  "sentences": 0.6380604014256237
+ },
+ "model": {
+  "features": 40986,
+  "bytes": 418690,
+  "seconds": 27.8
+ },
+ "cv": [
+  {
+   "model": "Logistic regression (C=4)",
+   "accuracy": 0.7694807500558042,
+   "f1": 0.7680507557101666,
+   "std": 0.011099871153871638
+  },
+  {
+   "model": "Logistic regression (C=1)",
+   "accuracy": 0.7673997848404068,
+   "f1": 0.7655499256135168,
+   "std": 0.009004519205345776
+  },
+  {
+   "model": "Linear SVM",
+   "accuracy": 0.7698195104732786,
+   "f1": 0.7680468635282851,
+   "std": 0.010516292811032356
+  },
+  {
+   "model": "Complement naive Bayes",
+   "accuracy": 0.7764018926361593,
+   "f1": 0.7696119952110386,
+   "std": 0.01242940750089124
+  }
+ ]
+}

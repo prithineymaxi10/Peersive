@@ -1,0 +1,6 @@
+# everything needed to work on Peersive (tests and lint)
+-r requirements.txt
+pytest>=8
+ruff>=0.6
+nbformat>=5.9
+pandas>=2.0

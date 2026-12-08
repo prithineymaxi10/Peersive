@@ -1,0 +1,7 @@
+# extra packages needed only to build the program:  pip install -r requirements.txt -r requirements-build.txt
+pyinstaller>=6.6
+# the window around the app (Edge WebView2 on Windows). Without it the program opens your browser instead.
+pywebview>=5.3
+Pillow>=10
+# the system-tray icon that keeps Peersive running (tracking, blocking) after the window is closed. Without it, closing the window quits.
+pystray>=0.19

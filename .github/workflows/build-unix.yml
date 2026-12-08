@@ -1,0 +1,60 @@
+# Builds Peersive for Linux and macOS on real runners, runs the tests, starts the built program and checks it answers and encrypts.
+# BETA: these builds are not hand-tested on a desktop yet; if the smoke test passes, the program starts and its API works.
+name: Build Linux and macOS (beta)
+permissions:
+  contents: write
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-14]
+    runs-on: ${{ matrix.os }}
+    env:
+      PEERSIVE_ONEDIR: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: System packages (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libsqlcipher-dev python3-tk xdotool xprintidle libgirepository1.0-dev gir1.2-webkit2-4.1 xvfb
+      - name: System packages (macOS)
+        if: runner.os == 'macOS'
+        run: brew install sqlcipher
+      - run: pip install -r requirements.txt -r requirements-build.txt
+      - run: python -m pytest tests -q -x
+      - run: pyinstaller --noconfirm --clean peersive.spec
+      - name: Smoke test the built program
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then BIN="dist/Peersive.app/Contents/MacOS/Peersive"; else BIN="dist/Peersive/Peersive"; fi
+          $BIN --no-window --port 5099 --data-dir "$RUNNER_TEMP/pd" --simulate &
+          PID=$!
+          for i in $(seq 1 60); do sleep 1; curl -fs http://127.0.0.1:5099/api/health >/dev/null && ok=1 && break; done
+          [ "$ok" = "1" ] || { echo "Peersive did not start"; exit 1; }
+          curl -fs http://127.0.0.1:5099/api/auth/status | grep -q '"encryption":true' || { echo "encryption is not available in this build"; exit 1; }
+          kill $PID
+      - name: Package
+        run: |
+          V=$(python -c "from server.config import VERSION; print(VERSION)")
+          mkdir -p out
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            hdiutil create -volname Peersive -srcfolder dist/Peersive.app -ov -format UDZO "out/Peersive-$V-macos-arm64.dmg"
+          else
+            tar -C dist -czf "out/Peersive-$V-linux-x86_64.tar.gz" Peersive
+            cp packaging/linux/install.sh packaging/linux/peersive.desktop packaging/peersive.png out/
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Peersive-${{ runner.os }}
+          path: out/*
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*

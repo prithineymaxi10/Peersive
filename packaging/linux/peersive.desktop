@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Peersive
+GenericName=Screen time and focus
+Comment=Private screen-time tracker and distraction blocker
+Exec=peersive
+Icon=peersive
+Terminal=false
+Categories=Utility;Office;
+StartupWMClass=Peersive

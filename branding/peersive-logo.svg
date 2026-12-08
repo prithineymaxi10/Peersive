@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Peersive">
+  <defs>
+    <linearGradient id="pv-bg" x1="14" y1="8" x2="114" y2="122" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#0f9fa3"/></linearGradient>
+  </defs>
+  <!-- the shield: Peersive protects your time (blocking, limits, privacy) -->
+  <path d="M64 7 111 22.5V62c0 28-19 48-47 59C36 110 17 90 17 62V22.5z" fill="url(#pv-bg)"/>
+  <g transform="translate(-3 4)">
+  <!-- the ring and its hands: time tracked, focus sessions, forecasts and insights -->
+  <path d="M89.6 56.4A27 27 0 1 1 72.3 37.3" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  <path d="M64 63V50.5M64 63l8 5" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity=".85"/>
+  <!-- the leaf growing out of the ring: your forest, wellbeing and the notebook page it is written on -->
+  <path d="M79 47C77 31 88 20.5 106 21c1.5 18-9 29-27 26z" fill="#fff"/>
+  <path d="M82 43.5C88 36 94 31 100 27.5" fill="none" stroke="#2f7fa8" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".55"/>
+  </g>
+</svg>

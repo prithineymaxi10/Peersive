@@ -1,0 +1,80 @@
+# Builds the Windows installer (Peersive-Setup-<version>.exe) and a portable zip on a real Windows machine, tests the installer end to end
+# (install, shortcuts, uninstall entry, run, uninstall), and attaches both to the run, and to a release when you push a tag like v2.5.0.
+name: Build Windows installer
+permissions:
+  contents: write
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      PEERSIVE_ONEDIR: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-build.txt
+      - run: python -m pytest tests -q -x
+      - run: pyinstaller --noconfirm --clean peersive.spec
+
+      - name: Smoke test the built program (starts, answers, encrypts)
+        shell: pwsh
+        run: |
+          $p = Start-Process dist\Peersive\Peersive.exe -ArgumentList "--no-window","--port","5099","--data-dir","$env:RUNNER_TEMP\pd","--simulate" -PassThru
+          $ok = $false
+          foreach ($i in 1..60) { Start-Sleep 1; try { if ((Invoke-RestMethod http://127.0.0.1:5099/api/health).ok) { $ok = $true; break } } catch {} }
+          if (-not $ok) { throw "Peersive.exe did not start" }
+          $s = Invoke-RestMethod http://127.0.0.1:5099/api/auth/status
+          if (-not $s.encryption) { throw "encryption is not available in the build" }
+          Stop-Process $p -Force
+
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $v = python -c "from server.config import VERSION; print(VERSION)"
+          "VERSION=$v" | Out-File -Append -Encoding ascii $env:GITHUB_ENV
+          choco install innosetup -y --no-progress
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $iscc "/DAppVersion=$v" installer\peersive.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+          Compress-Archive -Path dist\Peersive -DestinationPath "dist\Peersive-$v-portable.zip"
+
+      - name: Test the installer (install, shortcuts, uninstall entry, run, uninstall)
+        shell: pwsh
+        run: |
+          $setup = "dist\Peersive-Setup-$env:VERSION.exe"
+          $dir = "$env:RUNNER_TEMP\PeersiveApp"
+          Start-Process $setup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/CURRENTUSER","/DIR=`"$dir`"","/TASKS=desktopicon" -Wait
+          if (-not (Test-Path "$dir\Peersive.exe")) { throw "installer did not install Peersive.exe" }
+          $start = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs"
+          if (-not (Test-Path "$start\Peersive.lnk")) { throw "no Start menu shortcut" }
+          if (-not (Test-Path ([Environment]::GetFolderPath("Desktop") + "\Peersive.lnk"))) { throw "no desktop shortcut" }
+          $uk = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{58D06F30-8312-4E46-9B54-BBA6B4E68584}_is1"
+          if (-not (Test-Path $uk)) { throw "no uninstall entry (Apps and features)" }
+          $p = Start-Process "$dir\Peersive.exe" -ArgumentList "--no-window","--port","5098","--data-dir","$env:RUNNER_TEMP\pd2","--simulate" -PassThru
+          $ok = $false
+          foreach ($i in 1..60) { Start-Sleep 1; try { if ((Invoke-RestMethod http://127.0.0.1:5098/api/health).ok) { $ok = $true; break } } catch {} }
+          if (-not $ok) { throw "the installed Peersive.exe did not start" }
+          Start-Process "$dir\unins000.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          Start-Sleep 3
+          if (Test-Path "$dir\Peersive.exe") { throw "uninstall left Peersive.exe behind" }
+          if (Test-Path "$start\Peersive.lnk") { throw "uninstall left the Start menu shortcut" }
+          if (Test-Path $uk) { throw "uninstall left its registry entry" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Peersive-windows
+          path: |
+            dist/Peersive-Setup-*.exe
+            dist/Peersive-*-portable.zip
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Peersive-Setup-*.exe
+            dist/Peersive-*-portable.zip

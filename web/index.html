@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="ultramarine">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Peersive</title>
+  <meta name="description" content="Screen time, focus, and wellbeing in one private, local app.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Peersive">
+  <script>
+    // Apply the saved theme before first paint so there's no flash.
+    try {
+      var t = localStorage.getItem("peersive-theme") || "auto", a = localStorage.getItem("peersive-accent") || "ultramarine";
+      var dark = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.theme = dark ? "dark" : "light"; document.documentElement.dataset.accent = a;
+    } catch (e) {}
+  </script>
+  <script type="module" crossorigin src="/assets/index-BkfCo-e1.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BUdSMeV7.css">
+</head>
+<body>
+  <div id="root">
+    <!-- shown instantly while the page loads, so there is never a blank window -->
+    <div class="boot" role="status" style="position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--bg,#f4f5f8);color:var(--ink,#0f1420);font:500 14px system-ui,sans-serif;text-align:center">
+      <div style="width:72px;height:72px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#4f46e5,#0ea5a0);box-shadow:0 14px 34px rgba(79,70,229,.35)">
+        <svg width="34" height="34" viewBox="0 0 64 64"><path d="M32 49V30" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M32 31c0-8 5-13 14-13 0 8-5 13-14 13z" fill="#fff"/><path d="M32 38c0-6-4-10-12-10 0 6 4 10 12 10z" fill="#fff" fill-opacity=".75"/></svg>
+      </div>
+      <div style="font-size:26px;font-weight:680;letter-spacing:-.02em">Peersive</div>
+      <div style="width:220px;height:5px;border-radius:99px;background:rgba(127,127,127,.2);overflow:hidden"><i style="display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#4f46e5,#0ea5a0);animation:pv-slide 1.25s ease-in-out infinite"></i></div>
+      <div style="opacity:.7">Starting Peersive…</div>
+    </div>
+    <style>@keyframes pv-slide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}</style>
+  </div>
+</body>
+</html>

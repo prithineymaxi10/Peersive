@@ -1,0 +1,24 @@
+{
+  "name": "peersive-ui",
+  "private": true,
+  "version": "2.9.5",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@fontsource-variable/lora": "^5.1.1",
+    "@fontsource/caveat": "^5.1.1",
+    "lucide-react": "0.468.0",
+    "qrcode-generator": "^2.0.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.28.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.4",
+    "vite": "5.4.11"
+  }
+}

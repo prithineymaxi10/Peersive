@@ -1,0 +1,10 @@
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+html { scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; border: 2px solid transparent; background-clip: padding-box; } ::-webkit-scrollbar-thumb:hover { background: var(--ink-3); background-clip: padding-box; border: 2px solid transparent; }
+.btn { transition: background .15s, border-color .15s, box-shadow .15s, transform .08s, color .15s; } .btn:active:not(:disabled) { transform: translateY(1px) scale(.985); }
+.btn:disabled { cursor: not-allowed; }
+.card { transition: border-color .2s, box-shadow .2s; } .card:hover { border-color: var(--line-strong); }
+.input, .dd-btn { transition: border-color .15s, box-shadow .15s, background .15s; }
+.input:focus-visible, .dd-btn:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.scrim { backdrop-filter: blur(6px) saturate(1.1); -webkit-backdrop-filter: blur(6px) saturate(1.1); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
