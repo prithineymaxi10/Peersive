@@ -17,8 +17,8 @@ jobs:
     env:
       PEERSIVE_ONEDIR: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -50,11 +50,11 @@ jobs:
             tar -C dist -czf "out/Peersive-$V-linux-x86_64.tar.gz" Peersive
             cp packaging/linux/install.sh packaging/linux/peersive.desktop packaging/peersive.png out/
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Peersive-${{ runner.os }}
           path: out/*
       - if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: out/*
